@@ -4,14 +4,14 @@
   "handle": "@kodsaitakra.shop",
   "tagline": "คัดเครื่องใช้ไฟฟ้า & ของใช้ในบ้านสเปกคุ้ม รีวิวแน่น อัปเดตทุกเช้า",
   "storefront_url": "https://hoossaree367-ai.github.io/kodsaitakra/",
-  "updated_at": "2026-12-26T09:42:33.819158+00:00",
+  "updated_at": "2026-12-26T10:11:59.788586+00:00",
   "latest_code": "101",
   "drops": [
     {
       "code": "101",
       "drop_date": "2026-12-26",
       "title": "4 เครื่องใช้ไฟฟ้าตัวคุ้ม!",
-      "ig_post_url": "",
+      "ig_post_url": "https://www.instagram.com/reel/DhaG6llO5Du/",
       "fb_post_url": "",
       "items": [
         {
@@ -26,9 +26,25 @@
           "sales_badge": "รีวิวแน่น",
           "category": "เครื่องใช้ไฟฟ้า",
           "grade": "A",
-          "sub_id": "2612-P046-RL-01-ig",
-          "affiliate_url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fs.shopee.co.th%2FqlxfCeye8&affiliate_id=15383880145&sub_id=2612-P046-RL-01-ig",
+          "sub_id": "2612-P046-RL-02-ig",
+          "affiliate_url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fs.shopee.co.th%2FqlxfCeye8&affiliate_id=15383880145&sub_id=2612-P046-RL-02-ig",
           "rank": 1
+        },
+        {
+          "product_id": 36,
+          "item_code": "P036",
+          "title": "พัดลมมือถือ ปรับระดับได้ 100 พัดลมไร้สา ระดับ ป…",
+          "raw_name": "พัดลมมือถือ ปรับระดับได้ 100 พัดลมไร้สา ระดับ ประคบเย็นและลดอุณหูมิลง จอแสดงผล LED พัดลมพกพาไม่มีใบมีด ชาร์จใหม่ได้",
+          "spec": "สเปกคุ้มค่า คัดพิเศษ",
+          "image_url": "https://down-zl-th.img.susercontent.com/th-11134207-81ztd-mt6cnxt4e80962.webp",
+          "rating": 0.0,
+          "monthly_sales": 0,
+          "sales_badge": "รีวิวแน่น",
+          "category": "เครื่องใช้ไฟฟ้า",
+          "grade": "A",
+          "sub_id": "2612-P036-RL-01-ig",
+          "affiliate_url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fs.shopee.co.th%2F5qAodSKfCQ&affiliate_id=15383880145&sub_id=2612-P036-RL-01-ig",
+          "rank": 2
         },
         {
           "product_id": 257,
@@ -44,7 +60,7 @@
           "grade": "A",
           "sub_id": "2612-P257-RL-01-ig",
           "affiliate_url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F1387117323%2F26616932403&affiliate_id=15383880145&sub_id=2612-P257-RL-01-ig",
-          "rank": 2
+          "rank": 3
         },
         {
           "product_id": 231,
@@ -60,22 +76,6 @@
           "grade": "A",
           "sub_id": "2612-P231-RL-01-ig",
           "affiliate_url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F1387117323%2F44110329051&affiliate_id=15383880145&sub_id=2612-P231-RL-01-ig",
-          "rank": 3
-        },
-        {
-          "product_id": 253,
-          "item_code": "P253",
-          "title": "Kashiwa รุ่น KW-415 กระทะไฟฟ้า กระทะชาบู กระทะ…",
-          "raw_name": "Kashiwa รุ่น KW-415 กระทะไฟฟ้า (สีแดง) กระทะชาบู กระทะ ขนาด 3 ลิตร พร้อมฝาปิด กําลังไฟ 1000 วัตต์ เคลือบ Non-Stick",
-          "spec": "รีวิว 4.8/5 · ขาย 10,000+/เดือน",
-          "image_url": "https://down-th.img.susercontent.com/file/cn-11134207-820l4-mkoryyr6k3d26b",
-          "rating": 4.8,
-          "monthly_sales": 10000,
-          "sales_badge": "ขายแล้ว 10.0K+/เดือน",
-          "category": "เครื่องใช้ไฟฟ้า",
-          "grade": "A",
-          "sub_id": "2612-P253-RL-01-ig",
-          "affiliate_url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F1387117323%2F28571407610&affiliate_id=15383880145&sub_id=2612-P253-RL-01-ig",
           "rank": 4
         }
       ]
