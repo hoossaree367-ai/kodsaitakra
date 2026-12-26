@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>กดใส่ตะกร้าไว้ก่อน — รวมพิกัดของคุ้ม สเปกเด่น รีวิวแน่น</title>
+  <meta name="description" content="รวมพิกัดเครื่องใช้ไฟฟ้าและของใช้ในบ้านสเปกคุ้ม รีวิวแน่น ใส่โค้ดจากคลิปแล้วกดดูสินค้าใน Shopee ได้ทันที" />
+  <meta name="theme-color" content="#FF5722" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF5EE;
+      --text: #1F242D;
+      --muted: #667085;
+      --border: #ECE7DF;
+      --primary: #EE4D2D;
+      --primary-dark: #D73211;
+      --accent: #FFB800;
+      --accent-soft: #FFF8E1;
+      --shadow-sm: 0 2px 8px rgba(31, 36, 45, 0.05);
+      --shadow-md: 0 8px 24px rgba(31, 36, 45, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Prompt", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Brand Header */
+    .hero {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FFF4E6 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .brand-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFD43B 0%, #FF9F1C 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 16px rgba(255, 159, 28, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-meta h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #B54708;
+      background: var(--accent-soft);
+      border: 1px solid #FFE28A;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .brand-handle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .brand-tagline {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: #475467;
+    }
+
+    /* Code Search Box */
+    .search-box {
+      position: relative;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      width: 100%;
+      padding: 13px 42px 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #F2D7C9;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(238, 77, 45, 0.12);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #F2F4F7;
+      color: #475467;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .quick-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #344054;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(238, 77, 45, 0.24);
+    }
+
+    /* Section Titles */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 20px 2px 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Drop Collection Card */
+    .drop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .drop-card.highlight {
+      border-color: #FFB49E;
+      box-shadow: 0 8px 24px rgba(238, 77, 45, 0.1);
+    }
+
+    .drop-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1F242D;
+      color: #FFD43B;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .drop-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .drop-date {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Drop Item Row */
+    .drop-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-row {
+      display: flex;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid #F1EDE7;
+      border-radius: var(--radius-md);
+      background: #FFFDFB;
+      align-items: center;
+    }
+
+    .item-thumb-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F4F1EC;
+      flex-shrink: 0;
+      border: 1px solid #EFEAE2;
+    }
+
+    .item-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rank-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(31, 36, 45, 0.88);
+      color: #FFD43B;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      margin: 0 0 3px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-spec {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      color: #475467;
+    }
+
+    .mini-badge {
+      background: #F4F5F7;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .mini-badge.star {
+      background: #FFF8E1;
+      color: #B54708;
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #FF6433 0%, #EE4D2D 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(238, 77, 45, 0.22);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prod-img-box {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #F4F1EC;
+      overflow: hidden;
+    }
+
+    .prod-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .code-corner {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(31, 36, 45, 0.82);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 7px;
+    }
+
+    .prod-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .prod-body .item-title {
+      font-size: 0.84rem;
+      min-height: 2.5em;
+    }
+
+    .prod-body .item-spec {
+      font-size: 0.73rem;
+      flex: 1;
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .load-more-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand-avatar" aria-hidden="true">🛒</div>
+        <div class="brand-meta">
+          <h1>
+            <span id="brandName">กดใส่ตะกร้าไว้ก่อน</span>
+            <span class="verified-pill">คัดแล้ว สเปกคุ้ม</span>
+          </h1>
+          <div class="brand-handle" id="brandHandle">@kodsaitakra.shop</div>
+        </div>
+      </div>
+      <p class="brand-tagline" id="brandTagline">
+        คัดเครื่องใช้ไฟฟ้า &amp; ของใช้ในบ้านสเปกคุ้ม รีวิวแน่น ใส่โค้ดจากคลิปแล้วกดดูใน Shopee ได้เลย
+      </p>
+
+      <div class="search-box">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          inputmode="search"
+          autocomplete="off"
+          placeholder="ใส่โค้ดจากคลิป เช่น 101 หรือค้นหาชื่อสินค้า..."
+        />
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="ล้างการค้นหา">✕</button>
+      </div>
+
+      <div class="quick-pills" id="quickPills"></div>
+    </header>
+
+    <main>
+      <section id="dropsSection">
+        <div class="section-head">
+          <h2 id="dropsHeading">🎬 พิกัดจากคลิป Reels ล่าสุด</h2>
+          <span class="section-meta" id="dropsMeta"></span>
+        </div>
+        <div id="dropsContainer"></div>
+      </section>
+
+      <section id="catalogSection">
+        <div class="section-head">
+          <h2 id="catalogHeading">📦 คลังสินค้าคัดพิเศษทั้งหมด</h2>
+          <span class="section-meta" id="catalogMeta"></span>
+        </div>
+        <div id="catalogGrid" class="product-grid"></div>
+        <div class="load-more-wrap" id="loadMoreWrap" style="display: none;">
+          <button id="loadMoreBtn" class="load-more-btn" type="button">ดูสินค้าเพิ่ม</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>อัปเดตล่าสุด: <span id="updatedAt">-</span></div>
+      <div>ทุกลิงก์เป็นลิงก์ Shopee Affiliate อย่างเป็นทางการ กดเช็กสี ไซส์ และโค้ดส่วนลดในแอป Shopee ได้โดยตรง</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const PAGE_SIZE = 24;
+      let catalogData = { drops: [], products: [] };
+      let activeFilter = "all"; // 'all' | 'code:<id>' | 'cat:<name>'
+      let searchQuery = "";
+      let visibleCount = PAGE_SIZE;
+
+      const elSearch = document.getElementById("searchInput");
+      const elClear = document.getElementById("clearBtn");
+      const elPills = document.getElementById("quickPills");
+      const elDropsSection = document.getElementById("dropsSection");
+      const elDropsContainer = document.getElementById("dropsContainer");
+      const elDropsMeta = document.getElementById("dropsMeta");
+      const elCatalogSection = document.getElementById("catalogSection");
+      const elCatalogGrid = document.getElementById("catalogGrid");
+      const elCatalogMeta = document.getElementById("catalogMeta");
+      const elLoadMoreWrap = document.getElementById("loadMoreWrap");
+      const elLoadMoreBtn = document.getElementById("loadMoreBtn");
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatThaiDate(iso) {
+        if (!iso) return "-";
+        try {
+          const d = new Date(iso);
+          return d.toLocaleDateString("th-TH", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          });
+        } catch (e) {
+          return String(iso).slice(0, 10);
+        }
+      }
+
+      function normalizeCode(q) {
+        return String(q || "")
+          .trim()
+          .toLowerCase()
+          .replace(/^โค้ด\s*/i, "")
+          .replace(/^code\s*/i, "")
+          .replace(/^#/, "")
+          .trim();
+      }
+
+      function buildPills() {
+        const pills = [{ id: "all", label: "✨ ทั้งหมด" }];
+        const drops = catalogData.drops || [];
+        drops.slice(0, 6).forEach((d, idx) => {
+          pills.push({
+            id: "code:" + d.code,
+            label: idx === 0 ? "🔥 โค้ด " + d.code + " (ล่าสุด)" : "🎬 โค้ด " + d.code,
+          });
+        });
+        pills.push({ id: "cat:เครื่องใช้ไฟฟ้า", label: "⚡ เครื่องใช้ไฟฟ้า" });
+        pills.push({ id: "cat:ของใช้ในบ้าน", label: "🏠 ของใช้ในบ้าน" });
+
+        elPills.innerHTML = pills
+          .map(
+            (p) =>
+              '<button type="button" class="pill' +
+              (activeFilter === p.id ? " active" : "") +
+              '" data-filter="' +
+              esc(p.id) +
+              '">' +
+              esc(p.label) +
+              "</button>"
+          )
+          .join("");
+
+        elPills.querySelectorAll(".pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.getAttribute("data-filter") || "all";
+            searchQuery = "";
+            elSearch.value = "";
+            elClear.classList.remove("visible");
+            visibleCount = PAGE_SIZE;
+            render();
+          });
+        });
+      }
+
+      function renderDropCard(drop, isHighlight) {
+        const itemsHtml = (drop.items || [])
+          .map((item) => {
+            const ratingHtml =
+              Number(item.rating || 0) > 0
+                ? '<span class="mini-badge star">★ ' + esc(item.rating) + "</span>"
+                : "";
+            const salesHtml = item.sales_badge
+              ? '<span class="mini-badge">' + esc(item.sales_badge) + "</span>"
+              : "";
+            const codeHtml = item.item_code
+              ? '<span class="mini-badge">' + esc(item.item_code) + "</span>"
+              : "";
+            const imgHtml = item.image_url
+              ? '<img class="item-thumb" src="' + esc(item.image_url) + '" alt="' + esc(item.title) + '" loading="lazy" />'
+              : '<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:26px;">🛒</div>';
+
+            return (
+              '<div class="item-row">' +
+              '<div class="item-thumb-wrap">' +
+              imgHtml +
+              '<span class="rank-tag">#' + esc(item.rank || "") + "</span>" +
+              "</div>" +
+              '<div class="item-info">' +
+              '<h3 class="item-title">' + esc(item.title) + "</h3>" +
+              '<div class="item-spec">' + esc(item.spec) + "</div>" +
+              '<div class="item-badges">' + ratingHtml + salesHtml + codeHtml + "</div>" +
+              '<a class="cta-btn" href="' + esc(item.affiliate_url) + '" target="_blank" rel="noopener noreferrer">' +
+              "🛒 เช็กโค้ดลดใน Shopee" +
+              "</a>" +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        return (
+          '<article class="drop-card' +
+          (isHighlight ? " highlight" : "") +
+          '">' +
+          '<div class="drop-header">' +
+          "<div>" +
+          '<div class="code-badge">โค้ด ' + esc(drop.code) + "</div>" +
+          '<h3 class="drop-title">' + esc(drop.title) + "</h3>" +
+          '<div class="drop-date">อัปเดต ' + esc(formatThaiDate(drop.drop_date)) + " · " + (drop.items || []).length + " รุ่นคัดพิเศษ</div>" +
+          "</div>" +
+          "</div>" +
+          '<div class="drop-items">' + itemsHtml + "</div>" +
+          "</article>"
+        );
+      }
+
+      function renderProductCard(prod) {
+        const ratingHtml =
+          Number(prod.rating || 0) > 0
+            ? '<span class="mini-badge star">★ ' + esc(prod.rating) + "</span>"
+            : "";
+        const salesHtml = prod.sales_badge
+          ? '<span class="mini-badge">' + esc(prod.sales_badge) + "</span>"
+          : "";
+        const imgHtml = prod.image_url
+          ? '<img src="' + esc(prod.image_url) + '" alt="' + esc(prod.title) + '" loading="lazy" />'
+          : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:32px;">🛒</div>';
+
+        return (
+          '<article class="prod-card">' +
+          '<div class="prod-img-box">' +
+          imgHtml +
+          (prod.item_code ? '<span class="code-corner">' + esc(prod.item_code) + "</span>" : "") +
+          "</div>" +
+          '<div class="prod-body">' +
+          '<h3 class="item-title">' + esc(prod.title) + "</h3>" +
+          '<div class="item-spec">' + esc(prod.spec) + "</div>" +
+          '<div class="item-badges">' + ratingHtml + salesHtml + "</div>" +
+          '<a class="cta-btn" href="' + esc(prod.affiliate_url) + '" target="_blank" rel="noopener noreferrer">🛒 กดดูใน Shopee</a>' +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function render() {
+        buildPills();
+
+        const drops = catalogData.drops || [];
+        const products = catalogData.products || [];
+        const qRaw = searchQuery.trim().toLowerCase();
+        const qCode = normalizeCode(searchQuery);
+
+        // 1) กรองชุดคลิป (Drops)
+        let matchedDrops = [];
+        if (qRaw) {
+          const exactCodeDrop = drops.find((d) => String(d.code).toLowerCase() === qCode);
+          if (exactCodeDrop) {
+            matchedDrops = [exactCodeDrop];
+          } else {
+            matchedDrops = drops.filter((d) => {
+              if (String(d.code).toLowerCase().includes(qCode)) return true;
+              if (String(d.title || "").toLowerCase().includes(qRaw)) return true;
+              return (d.items || []).some(
+                (it) =>
+                  String(it.title || "").toLowerCase().includes(qRaw) ||
+                  String(it.item_code || "").toLowerCase() === qCode
+              );
+            });
+          }
+        } else if (activeFilter.startsWith("code:")) {
+          const targetCode = activeFilter.slice(5);
+          matchedDrops = drops.filter((d) => String(d.code) === targetCode);
+        } else if (activeFilter === "all") {
+          matchedDrops = drops.slice(0, 3);
+        }
+
+        if (matchedDrops.length > 0) {
+          elDropsSection.style.display = "";
+          elDropsMeta.textContent = "พบ " + matchedDrops.length + " ชุด";
+          elDropsContainer.innerHTML = matchedDrops
+            .map((d, idx) => renderDropCard(d, idx === 0 || Boolean(qRaw)))
+            .join("");
+        } else if (activeFilter.startsWith("code:")) {
+          elDropsSection.style.display = "";
+          elDropsMeta.textContent = "0 ชุด";
+          elDropsContainer.innerHTML = '<div class="empty-state">ไม่พบชุดสินค้าสำหรับโค้ดนี้</div>';
+        } else {
+          elDropsSection.style.display = "none";
+        }
+
+        // 2) กรองคลังสินค้าทั้งหมด (Catalog)
+        const exactDropHit =
+          (qRaw && drops.some((d) => String(d.code).toLowerCase() === qCode)) ||
+          activeFilter.startsWith("code:");
+
+        if (exactDropHit) {
+          elCatalogSection.style.display = "none";
+          return;
+        }
+
+        elCatalogSection.style.display = "";
+        let filteredProducts = products;
+        if (activeFilter.startsWith("cat:")) {
+          const cat = activeFilter.slice(4);
+          filteredProducts = products.filter((p) => p.category === cat);
+        }
+        if (qRaw) {
+          filteredProducts = filteredProducts.filter((p) => {
+            const hay = (
+              String(p.item_code || "") +
+              " " +
+              String(p.title || "") +
+              " " +
+              String(p.raw_name || "") +
+              " " +
+              String(p.spec || "") +
+              " " +
+              String(p.category || "")
+            ).toLowerCase();
+            return hay.includes(qRaw) || (qCode && String(p.item_code || "").toLowerCase() === qCode);
+          });
+        }
+
+        elCatalogMeta.textContent = filteredProducts.length + " รายการ";
+        if (filteredProducts.length === 0) {
+          elCatalogGrid.innerHTML =
+            '<div class="empty-state" style="grid-column: 1 / -1;">ไม่พบสินค้าที่ตรงกับคำค้น ลองพิมพ์โค้ด 3 หลัก เช่น <strong>' +
+            esc(catalogData.latest_code || "101") +
+            "</strong> หรือชื่อสินค้าดูนะครับ</div>";
+          elLoadMoreWrap.style.display = "none";
+          return;
+        }
+
+        const shown = filteredProducts.slice(0, visibleCount);
+        elCatalogGrid.innerHTML = shown.map(renderProductCard).join("");
+        if (filteredProducts.length > visibleCount) {
+          elLoadMoreWrap.style.display = "";
+          elLoadMoreBtn.textContent =
+            "ดูสินค้าเพิ่ม (เหลืออีก " + (filteredProducts.length - visibleCount) + " รายการ)";
+        } else {
+          elLoadMoreWrap.style.display = "none";
+        }
+      }
+
+      elSearch.addEventListener("input", () => {
+        searchQuery = elSearch.value || "";
+        elClear.classList.toggle("visible", searchQuery.trim().length > 0);
+        visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      elClear.addEventListener("click", () => {
+        searchQuery = "";
+        elSearch.value = "";
+        elClear.classList.remove("visible");
+        activeFilter = "all";
+        visibleCount = PAGE_SIZE;
+        render();
+        elSearch.focus();
+      });
+
+      elLoadMoreBtn.addEventListener("click", () => {
+        visibleCount += PAGE_SIZE;
+        render();
+      });
+
+      async function init() {
+        try {
+          const resp = await fetch("./catalog.json?v=" + Date.now(), { cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          catalogData = await resp.json();
+
+          if (catalogData.brand) document.getElementById("brandName").textContent = catalogData.brand;
+          if (catalogData.handle) document.getElementById("brandHandle").textContent = catalogData.handle;
+          if (catalogData.tagline) document.getElementById("brandTagline").textContent = catalogData.tagline;
+          document.getElementById("updatedAt").textContent = formatThaiDate(catalogData.updated_at);
+
+          const latestCode = catalogData.latest_code || "101";
+          elSearch.placeholder = "ใส่โค้ดจากคลิป เช่น " + latestCode + " หรือค้นหาชื่อสินค้า...";
+
+          const params = new URLSearchParams(window.location.search);
+          const urlCode = normalizeCode(params.get("code") || params.get("c") || "");
+          if (urlCode) {
+            searchQuery = urlCode;
+            elSearch.value = urlCode;
+            elClear.classList.add("visible");
+          }
+
+          render();
+        } catch (err) {
+          elDropsContainer.innerHTML =
+            '<div class="empty-state">กำลังอัปเดตรายการสินค้า กรุณารีเฟรชหน้าใหม่อีกครั้งครับ</div>';
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
