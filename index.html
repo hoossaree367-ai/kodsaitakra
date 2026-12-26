@@ -179,13 +179,18 @@
       background: #FFFFFF;
       color: #344054;
       border-radius: 999px;
-      padding: 7px 13px;
+      min-height: 44px;
+      padding: 8px 15px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .pill:active {
+      transform: scale(0.97);
     }
 
     .pill.active {
@@ -193,6 +198,73 @@
       border-color: var(--primary);
       color: #FFFFFF;
       box-shadow: 0 4px 12px rgba(238, 77, 45, 0.24);
+    }
+
+    /* Focus visibility (WCAG 2.4.11) */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(238, 77, 45, 0.45);
+      outline-offset: 2px;
+      scroll-margin-top: 20px;
+    }
+
+    /* Skeleton Loader (CLS = 0) */
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .skel-bar {
+      height: 16px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #F3EFE9 25%, #FAF7F2 50%, #F3EFE9 75%);
+      background-size: 200% 100%;
+      animation: skelWave 1.6s ease-in-out infinite;
+    }
+
+    .skel-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .skel-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    @keyframes skelWave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skel-bar { animation: none; }
+    }
+
+    .reset-btn {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* Section Titles */
@@ -368,12 +440,13 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      padding: 9px 12px;
+      min-height: 44px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
       background: linear-gradient(135deg, #FF6433 0%, #EE4D2D 100%);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
       box-shadow: 0 4px 12px rgba(238, 77, 45, 0.22);
       transition: transform 0.12s ease, background 0.15s ease;
@@ -524,7 +597,28 @@
           <h2 id="dropsHeading">🎬 พิกัดจากคลิป Reels ล่าสุด</h2>
           <span class="section-meta" id="dropsMeta"></span>
         </div>
-        <div id="dropsContainer"></div>
+        <div id="dropsContainer">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skel-bar" style="width: 90px; height: 24px; border-radius: 999px;"></div>
+            <div class="skel-bar" style="width: 65%; margin-top: 10px; height: 20px;"></div>
+            <div class="skel-row">
+              <div class="skel-bar skel-thumb"></div>
+              <div style="flex:1;">
+                <div class="skel-bar" style="width: 82%;"></div>
+                <div class="skel-bar" style="width: 55%; margin-top: 8px;"></div>
+                <div class="skel-bar" style="width: 100%; height: 42px; margin-top: 10px; border-radius: 10px;"></div>
+              </div>
+            </div>
+            <div class="skel-row">
+              <div class="skel-bar skel-thumb"></div>
+              <div style="flex:1;">
+                <div class="skel-bar" style="width: 78%;"></div>
+                <div class="skel-bar" style="width: 50%; margin-top: 8px;"></div>
+                <div class="skel-bar" style="width: 100%; height: 42px; margin-top: 10px; border-radius: 10px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="catalogSection">
@@ -597,6 +691,67 @@
           .trim();
       }
 
+      function syncUrlState(pushHistory) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("code");
+          url.searchParams.delete("c");
+          url.searchParams.delete("q");
+          url.searchParams.delete("cat");
+          const qTrim = searchQuery.trim();
+          if (qTrim) {
+            url.searchParams.set("q", qTrim);
+          } else if (activeFilter.startsWith("code:")) {
+            url.searchParams.set("code", activeFilter.slice(5));
+          } else if (activeFilter.startsWith("cat:")) {
+            url.searchParams.set("cat", activeFilter.slice(4));
+          }
+          if (pushHistory) {
+            window.history.pushState({}, "", url.toString());
+          } else {
+            window.history.replaceState({}, "", url.toString());
+          }
+        } catch (e) {}
+      }
+
+      function applyUrlState() {
+        const params = new URLSearchParams(window.location.search);
+        const urlCode = normalizeCode(params.get("code") || params.get("c") || "");
+        const urlQ = (params.get("q") || "").trim();
+        const urlCat = (params.get("cat") || "").trim();
+        if (urlQ) {
+          searchQuery = urlQ;
+          activeFilter = "all";
+        } else if (urlCode) {
+          const hasDrop = (catalogData.drops || []).some((d) => String(d.code).toLowerCase() === urlCode);
+          if (hasDrop) {
+            searchQuery = "";
+            activeFilter = "code:" + urlCode;
+          } else {
+            searchQuery = urlCode;
+            activeFilter = "all";
+          }
+        } else if (urlCat) {
+          searchQuery = "";
+          activeFilter = "cat:" + urlCat;
+        } else {
+          searchQuery = "";
+          activeFilter = "all";
+        }
+        elSearch.value = searchQuery;
+        elClear.classList.toggle("visible", searchQuery.trim().length > 0);
+      }
+
+      function resetAllFilters() {
+        searchQuery = "";
+        elSearch.value = "";
+        elClear.classList.remove("visible");
+        activeFilter = "all";
+        visibleCount = PAGE_SIZE;
+        syncUrlState(true);
+        render();
+      }
+
       function buildPills() {
         const pills = [{ id: "all", label: "✨ ทั้งหมด" }];
         const drops = catalogData.drops || [];
@@ -629,6 +784,7 @@
             elSearch.value = "";
             elClear.classList.remove("visible");
             visibleCount = PAGE_SIZE;
+            syncUrlState(true);
             render();
           });
         });
@@ -636,7 +792,7 @@
 
       function renderDropCard(drop, isHighlight) {
         const itemsHtml = (drop.items || [])
-          .map((item) => {
+          .map((item, idx) => {
             const ratingHtml =
               Number(item.rating || 0) > 0
                 ? '<span class="mini-badge star">★ ' + esc(item.rating) + "</span>"
@@ -647,8 +803,10 @@
             const codeHtml = item.item_code
               ? '<span class="mini-badge">' + esc(item.item_code) + "</span>"
               : "";
+            // LCP optimization: ปลด loading="lazy" สำหรับ 4 รูปแรกสุดของชุดล่าสุด
+            const imgAttrs = isHighlight && idx < 4 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
             const imgHtml = item.image_url
-              ? '<img class="item-thumb" src="' + esc(item.image_url) + '" alt="' + esc(item.title) + '" loading="lazy" />'
+              ? '<img class="item-thumb" src="' + esc(item.image_url) + '" alt="' + esc(item.title) + '" ' + imgAttrs + ' />'
               : '<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:26px;">🛒</div>';
 
             return (
@@ -796,9 +954,14 @@
         elCatalogMeta.textContent = filteredProducts.length + " รายการ";
         if (filteredProducts.length === 0) {
           elCatalogGrid.innerHTML =
-            '<div class="empty-state" style="grid-column: 1 / -1;">ไม่พบสินค้าที่ตรงกับคำค้น ลองพิมพ์โค้ด 3 หลัก เช่น <strong>' +
+            '<div class="empty-state" style="grid-column: 1 / -1;">' +
+            '<div>ไม่พบสินค้าที่ตรงกับคำค้น ลองพิมพ์โค้ด 3 หลัก เช่น <strong>' +
             esc(catalogData.latest_code || "101") +
-            "</strong> หรือชื่อสินค้าดูนะครับ</div>";
+            "</strong> หรือชื่อสินค้าดูนะครับ</div>" +
+            '<button type="button" class="reset-btn" id="emptyResetBtn">🔄 ล้างคำค้น / ดูโค้ดล่าสุด</button>' +
+            "</div>";
+          const resetBtn = document.getElementById("emptyResetBtn");
+          if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
           elLoadMoreWrap.style.display = "none";
           return;
         }
@@ -818,17 +981,19 @@
         searchQuery = elSearch.value || "";
         elClear.classList.toggle("visible", searchQuery.trim().length > 0);
         visibleCount = PAGE_SIZE;
+        syncUrlState(false);
         render();
       });
 
       elClear.addEventListener("click", () => {
-        searchQuery = "";
-        elSearch.value = "";
-        elClear.classList.remove("visible");
-        activeFilter = "all";
+        resetAllFilters();
+        elSearch.focus();
+      });
+
+      window.addEventListener("popstate", () => {
+        applyUrlState();
         visibleCount = PAGE_SIZE;
         render();
-        elSearch.focus();
       });
 
       elLoadMoreBtn.addEventListener("click", () => {
@@ -850,14 +1015,7 @@
           const latestCode = catalogData.latest_code || "101";
           elSearch.placeholder = "ใส่โค้ดจากคลิป เช่น " + latestCode + " หรือค้นหาชื่อสินค้า...";
 
-          const params = new URLSearchParams(window.location.search);
-          const urlCode = normalizeCode(params.get("code") || params.get("c") || "");
-          if (urlCode) {
-            searchQuery = urlCode;
-            elSearch.value = urlCode;
-            elClear.classList.add("visible");
-          }
-
+          applyUrlState();
           render();
         } catch (err) {
           elDropsContainer.innerHTML =
